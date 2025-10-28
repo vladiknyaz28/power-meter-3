@@ -1,0 +1,637 @@
+:root {
+  --bg: #0c1220;
+  --bg-soft: #111a2e;
+  --text: #eaf3ff;
+  --muted: #9bb3d1;
+  --primary: #3ea3ff;
+  --accent: #11c5ff;
+  --danger: #ff6b6b;
+  --border: #1e2a45;
+  --chip-bg: #0f1a30;
+}
+html[data-theme="light"] {
+  --bg: #f4f6f8;
+  --bg-soft: #ffffff;
+  --text: #1e2430;
+  --muted: #667388;
+  --primary: #2f6feb;
+  --accent: #3aa3ff;
+  --danger: #d53a3a;
+  --border: #dfe3ea;
+  --chip-bg: #f0f3f8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+h1 { margin: 0; font-weight: 700; font-size: 20px; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+.toolbar {
+  display: flex; align-items: center; gap: 12px; padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.toolbar.bottom {
+  border-top: 1px solid var(--border); border-bottom: none; margin-top: 16px;
+}
+.toolbar-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.category-menu { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.grid { display: grid; padding: 16px 20px; gap: 16px; }
+.card {
+  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px;
+  padding: 14px 14px 10px 14px; margin: 0 20px 16px;
+}
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.name { font-weight: 700; }
+.pos { color: var(--muted); }
+
+.kv {
+  display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; margin-top: 8px;
+}
+.kv .k { color: var(--muted); }
+.kv .v { font-variant-numeric: tabular-nums; }
+
+.subblock { margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  background: var(--chip-bg); border: 1px solid var(--border); border-radius: 999px;
+  padding: 4px 8px; font-variant-numeric: tabular-nums;
+}
+
+.card-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+.spacer { flex: 1; }
+
+.btn, .select, .input {
+  background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+  padding: 8px 10px; border-radius: 10px; outline: none;
+}
+.input-sm { padding: 6px 8px; }
+.btn:hover { border-color: var(--primary); }
+.btn-accent { border-color: var(--accent); }
+.btn-danger { border-color: var(--danger); }
+.btn-sm { padding: 6px 8px; border-radius: 8px; }
+.category-menu .btn.active { border-color: var(--primary); }
+
+.table-wrap { overflow: auto; margin-top: 8px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td {
+  border-bottom: 1px solid var(--border); padding: 8px; text-align: left;
+}
+.table thead th { color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+
+.container{
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+
+/* Стили для модальных окон */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/*.modal__dialog {*/
+/*  background: var(--bg-soft);*/
+/*  color: var(--text);*/
+/*  border-radius: 12px;*/
+/*  padding: 24px;*/
+/*  box-shadow: 0 20px 60px rgba(0,0,0,.5);*/
+/*  border: 1px solid var(--border);*/
+/*  max-width: 700px; !* Шире! *!*/
+/*  width: 95vw; !* Занимает 95% ширины экрана *!*/
+/*  max-height: 90vh;*/
+/*  overflow-y: auto;*/
+/*}*/
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__header h3 {
+  margin: 0;
+  font-size: 20px; /* Чуть больше */
+  font-weight: 600;
+}
+
+.modal__body {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Кнопки справа */
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.modal .row {
+  display: grid;
+  gap: 8px;
+}
+
+.modal label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.modal input, .modal select, .modal textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+}
+
+.modal input:focus, .modal select:focus, .modal textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.modal textarea {
+  resize: vertical;
+  min-height: 60px;
+  font-family: inherit;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+.icon-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* Стили для тарифов */
+.tariff-section {
+  margin-bottom: 24px;
+}
+
+.tariff-section h4 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.tariff-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--chip-bg);
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.tariff-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: var(--chip-bg);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+}
+
+.tariff-date {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.tariff-prices {
+  flex: 1;
+  margin: 0 12px;
+  color: var(--muted);
+}
+
+/* Кнопки */
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border-color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #d32f2f;
+  border-color: #d32f2f;
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.btn-accent:hover {
+  background: #0fb4e0;
+  border-color: #0fb4e0;
+}
+
+/* Добавить в styles.css */
+.modal__dialog {
+  background: var(--bg-soft);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  border: 1px solid var(--border);
+  max-width: 700px; /* Увеличена максимальная ширина */
+  width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Улучшаем внешний вид полей ввода */
+.modal input, .modal select, .modal textarea {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.modal input:focus, .modal select:focus, .modal textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(62, 163, 255, 0.1);
+}
+
+/* Улучшаем кнопки */
+.modal .btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.modal .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.modal .btn-accent {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.modal .btn-accent:hover {
+  background: #0fb4e0;
+  border-color: #0fb4e0;
+}
+
+/* Добавить в styles.css */
+.autocomplete-dropdown {
+  position: absolute;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-top: 2px;
+}
+
+.autocomplete-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+
+.autocomplete-item:hover {
+  background: var(--chip-bg) !important;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+/* Улучшаем поля ввода с автодополнением */
+.input-with-suggestions {
+  position: relative;
+}
+
+/* Стили для анализа */
+.analysis-stats {
+  background: var(--chip-bg);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.analysis-chart {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* Цвета для статусов */
+.status-positive {
+  color: #10b981;
+}
+
+.status-negative {
+  color: #ef4444;
+}
+
+.status-neutral {
+  color: var(--muted);
+}
+
+
+/* === Мобильная версия === */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 8px;
+    max-width: 100%;
+  }
+
+  .header {
+    padding: 12px 8px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .header h1 {
+    font-size: 18px;
+  }
+
+  .toolbar {
+    padding: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .toolbar-right {
+    margin-left: 0;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .category-menu {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .category-menu .btn {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+
+  .card {
+    margin: 0 0 12px 0;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  /* Карточка счетчика - мобильная версия */
+  .kv {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .kv .k {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .kv .v {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .card-actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+  }
+
+  /* Таблица показаний - мобильная версия */
+  .table-wrap {
+    font-size: 12px;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+
+  /* Графики */
+  canvas {
+    max-height: 200px !important;
+  }
+
+  /* Модальные окна - мобильная версия */
+  .modal__dialog {
+    margin: 10px;
+    padding: 16px;
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+  }
+
+  .modal__body .row {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Анализ - мобильная версия */
+  .analysis-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  /* Нижняя панель */
+  .toolbar.bottom {
+    /*position: fixed;*/
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    padding: 8px;
+  }
+
+  .toolbar.bottom .btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
+/* === Очень маленькие экраны === */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 4px;
+  }
+
+  .header h1 {
+    font-size: 16px;
+  }
+
+  .card-actions {
+    gap: 4px;
+  }
+
+  .btn, .select, .input {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  /* Скрываем сложные колонки в таблице на очень маленьких экранах */
+  .table th:nth-child(n+4),
+  .table td:nth-child(n+4) {
+    display: none;
+  }
+
+  .table th:nth-child(-n+3),
+  .table td:nth-child(-n+3) {
+    display: table-cell;
+  }
+}
+
+/*!* Добавь в конец styles.css *!*/
+/*html, body {*/
+/*  height: 100%;*/
+/*  margin: 0;*/
+/*}*/
+
+/*.container {*/
+/*  min-height: 100vh;*/
+/*  display: flex;*/
+/*  flex-direction: column;*/
+/*}*/
+
+/*!* Основной контент занимает доступное пространство *!*/
+/*.grid, .card {*/
+/*  flex: 1;*/
+/*}*/
+
+/*!* Нижняя панель всегда внизу *!*/
+/*.toolbar.bottom {*/
+/*  margin-top: auto;*/
+/*}*/
+
+body {
+  padding-bottom: 60px; /* Место для нижней панели */
+}
+/* === ИСПРАВЛЕННАЯ МОБИЛЬНАЯ ВЕРСИЯ === */
+@media (max-width: 768px) {
+  /* Основные настройки скролла */
+  html, body {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Главный контейнер */
+  .container {
+    min-height: 100vh;
+    padding-bottom: 80px; /* Место для фиксированной панели */
+    position: relative;
+  }
+
+  /* Сетка с контентом */
+  .grid {
+    overflow: visible;
+  }
+
+  /* Фиксированная нижняя панель */
+  .toolbar.bottom {
+    /*position: fixed;*/
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    z-index: 1000;
+    padding: 12px 8px;
+    margin: 0;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Убедимся, что контент не обрезается */
+  .card:last-of-type {
+    margin-bottom: 20px;
+  }
+
+  /* Для iOS - улучшаем скролл */
+  body {
+    padding: 0;
+    margin: 0;
+  }
+}
+
+/* === ДОПОЛНИТЕЛЬНЫЙ ФИКС ДЛЯ ВЫСОТЫ === */
+@media (max-width: 768px) {
+  /* Явно задаем высоту для скролла */
+  body {
+    height: 100vh;
+    height: 100dvh; /* Для современных браузеров */
+  }
+
+  .container {
+    min-height: calc(100vh - 80px);
+  }
+}

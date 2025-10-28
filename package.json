@@ -1,0 +1,10 @@
+{
+  "name": "power-meters",
+  "scripts": {
+    "build": "parcel build index.html --dist-dir dist --public-url ./",
+    "dev": "parcel index.html"
+  },
+  "devDependencies": {
+    "parcel": "^2.10.0"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "categories": [
+    { "id": "electric", "name": "Электричество", "unit": "кВт⋅ч" },
+    { "id": "coldwater", "name": "Холодная вода", "unit": "м³" },
+    { "id": "hotwater", "name": "Горячая вода", "unit": "м³" },
+    { "id": "heating", "name": "Отопление", "unit": "Гкал" },
+    { "id": "gas", "name": "Газ", "unit": "м³" }
+  ],
+  "meters": [
+    {
+      "id": "A-00112233",
+      "type": "Двухтарифный",
+      "category": "electric",
+      "role": "primary",
+      "digits": 6,
+      "coef": 1,
+      "unit": "кВт⋅ч",
+      "tariffs": {
+        "day": 6.26,
+        "night": 2.59,
+        "other": 5.13
+      },
+      "tariffHistory": [
+        {
+          "from": "2024-01-01",
+          "prices": {
+            "day": 6.26,
+            "night": 2.59,
+            "other": 5.13
+          }
+        }
+      ],
+      "readings": [
+        { "date": "2024-11-22", "registers": { "day": 0, "night": 0, "other": 0 } },
+        { "date": "2024-12-22", "registers": { "day": 609, "night": 215, "other": 824 } },
+        { "date": "2025-01-22", "registers": { "day": 1385, "night": 537, "other": 1923 } },
+        { "date": "2025-02-22", "registers": { "day": 1421, "night": 1131, "other": 2552 } },
+        { "date": "2025-03-22", "registers": { "day": 1461, "night": 1618, "other": 3079 } },
+        { "date": "2025-04-22", "registers": { "day": 1559, "night": 2827, "other": 4386 } },
+        { "date": "2025-06-22", "registers": { "day": 1583, "night": 3140, "other": 4723 } },
+        { "date": "2025-07-22", "registers": { "day": 1622, "night": 3657, "other": 5279 } },
+        { "date": "2025-08-22", "registers": { "day": 1662, "night": 4264, "other": 5926 } },
+        { "date": "2025-09-22", "registers": { "day": 1696, "night": 4799, "other": 6495 } },
+        { "date": "2025-10-22", "registers": { "day": 1744, "night": 5407, "other": 7151 } }
+      ]
+    },
+    {
+      "id": "B-CTRL-77",
+      "type": "Контрольный однотарифный",
+      "category": "electric",
+      "role": "control",
+      "digits": 5,
+      "coef": 1,
+      "unit": "кВт⋅ч",
+      "tariffs": {
+        "total": 5.13
+      },
+      "tariffHistory": [
+        {
+          "from": "2024-01-01",
+          "prices": {
+            "total": 5.13
+          }
+        }
+      ],
+      "readings": [
+        { "date": "2024-10-22", "registers": { "total": 91439 } },
+        { "date": "2024-11-22", "registers": { "total": 91873 } },
+        { "date": "2024-12-22", "registers": { "total": 91964 } },
+        { "date": "2025-01-22", "registers": { "total": 92786 } },
+        { "date": "2025-02-22", "registers": { "total": 93259 } },
+        { "date": "2025-04-22", "registers": { "total": 94372 } },
+        { "date": "2025-06-22", "registers": { "total": 94593 } },
+        { "date": "2025-07-22", "registers": { "total": 94827 } },
+        { "date": "2025-08-22", "registers": { "total": 95087 } },
+        { "date": "2025-09-22", "registers": { "total": 95300 } },
+        { "date": "2025-10-22", "registers": { "total": 95519 } }
+      ]
+    },
+    {
+      "id": "ХВС-001",
+      "type": "Ультразвуковой",
+      "category": "coldwater",
+      "role": "primary",
+      "digits": 6,
+      "coef": 1,
+      "unit": "м³",
+      "tariffs": {
+        "total": 45.20
+      },
+      "tariffHistory": [
+        {
+          "from": "2025-01-01",
+          "prices": {
+            "total": 42.80
+          }
+        },
+        {
+          "from": "2025-07-01",
+          "prices": {
+            "total": 45.20
+          }
+        }
+      ],
+      "readings": [
+        { "date": "2025-07-22", "registers": { "total": 1234 } },
+        { "date": "2025-08-22", "registers": { "total": 1256 } },
+        { "date": "2025-09-22", "registers": { "total": 1289 } },
+        { "date": "2025-10-22", "registers": { "total": 1321 } }
+      ]
+    },
+    {
+      "id": "ГВС-001",
+      "type": "Многоструйный",
+      "category": "hotwater",
+      "role": "primary",
+      "digits": 6,
+      "coef": 1,
+      "unit": "м³",
+      "tariffs": {
+        "total": 198.50
+      },
+      "tariffHistory": [
+        {
+          "from": "2025-01-01",
+          "prices": {
+            "total": 192.30
+          }
+        },
+        {
+          "from": "2025-07-01",
+          "prices": {
+            "total": 198.50
+          }
+        }
+      ],
+      "readings": [
+        { "date": "2025-07-22", "registers": { "total": 856 } },
+        { "date": "2025-08-22", "registers": { "total": 892 } },
+        { "date": "2025-09-22", "registers": { "total": 923 } },
+        { "date": "2025-10-22", "registers": { "total": 958 } }
+      ]
+    },
+    {
+      "id": "ОТП-001",
+      "type": "Теплосчётчик",
+      "category": "heating",
+      "role": "primary",
+      "digits": 6,
+      "coef": 1,
+      "unit": "Гкал",
+      "tariffs": {
+        "total": 2150.00
+      },
+      "tariffHistory": [
+        {
+          "from": "2025-01-01",
+          "prices": {
+            "total": 2080.00
+          }
+        },
+        {
+          "from": "2025-07-01",
+          "prices": {
+            "total": 2150.00
+          }
+        }
+      ],
+      "readings": [
+        { "date": "2025-07-22", "registers": { "total": 125.6 } },
+        { "date": "2025-08-22", "registers": { "total": 128.9 } },
+        { "date": "2025-09-22", "registers": { "total": 145.2 } },
+        { "date": "2025-10-22", "registers": { "total": 168.7 } }
+      ]
+    },
+    {
+      "id": "ГЗ-001",
+      "type": "Мембранный",
+      "category": "gas",
+      "role": "primary",
+      "digits": 6,
+      "coef": 1,
+      "unit": "м³",
+      "tariffs": {
+        "total": 8.15
+      },
+      "tariffHistory": [
+        {
+          "from": "2025-01-01",
+          "prices": {
+            "total": 7.90
+          }
+        },
+        {
+          "from": "2025-07-01",
+          "prices": {
+            "total": 8.15
+          }
+        }
+      ],
+      "readings": [
+        { "date": "2025-07-22", "registers": { "total": 3450 } },
+        { "date": "2025-08-22", "registers": { "total": 3489 } },
+        { "date": "2025-09-22", "registers": { "total": 3523 } },
+        { "date": "2025-10-22", "registers": { "total": 3567 } }
+      ]
+    }
+  ],
+  "activeCategory": "electric",
+  "activeMeterId": "A-00112233",
+  "period": {
+    "from": null,
+    "to": null
+  },
+  "exportedAt": "2025-10-24T21:47:21.215Z",
+  "version": 2
+}
